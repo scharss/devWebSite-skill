@@ -136,7 +136,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "archived": "Archived",
         "stars_label": "stars",
         "forks_label": "forks",
-        "updated_label": "Updated",
         "website_label": "Website",
         "default_bio": "Open Source Projects",
     },
@@ -181,22 +180,15 @@ STRINGS: dict[str, dict[str, str]] = {
         "archived": "Archivado",
         "stars_label": "estrellas",
         "forks_label": "forks",
-        "updated_label": "Actualizado",
         "website_label": "Sitio web",
         "default_bio": "Proyectos Open Source",
     },
-}
-
-_MONTHS = {
-    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
 }
 
 _ICONS = {
     "repo": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     "star": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.35 6.2 20.4l1.1-6.47L2.6 9.35l6.5-.95L12 2.5z"/></svg>',
     "fork": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5V10a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.5"/><path d="M12 13v3.5"/></svg>',
-    "clock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>',
     "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
     "building": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg>',
@@ -551,16 +543,6 @@ def _favicon_data_uri(letter: str) -> str:
     return "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
 
 
-def _format_date(value: str, lang: str) -> str:
-    parsed = _parse_datetime(value)
-    if parsed is None:
-        return "—"
-    months = _MONTHS[lang]
-    if lang == "es":
-        return f"{parsed.day} {months[parsed.month - 1]} {parsed.year}"
-    return f"{months[parsed.month - 1]} {parsed.day}, {parsed.year}"
-
-
 def _truncate(text: str, limit: int = 160) -> str:
     collapsed = " ".join(text.split())
     if len(collapsed) <= limit:
@@ -575,7 +557,7 @@ def _render_stat(label: str, value: int) -> str:
     )
 
 
-def _render_repo_card(repo: dict[str, Any], strings: dict[str, str], lang: str) -> str:
+def _render_repo_card(repo: dict[str, Any], strings: dict[str, str]) -> str:
     name = repo["name"]
     description = repo["description"]
     language = repo["language"]
@@ -631,11 +613,6 @@ def _render_repo_card(repo: dict[str, Any], strings: dict[str, str], lang: str) 
     meta.append(
         f'<span class="stat-forks" title="{repo["forks"]} {_e(strings["forks_label"])}">'
         f'{_icon("fork")}{_e(f"{repo["forks"]:,}")}</span>'
-    )
-    meta.append(
-        f'<span class="stat-updated">{_icon("clock")}'
-        f'<span>{_e(strings["updated_label"])} '
-        f'<time datetime="{_e(pushed_at)}">{_e(_format_date(pushed_at, lang))}</time></span></span>'
     )
 
     links = ""
@@ -769,7 +746,7 @@ def render_html(
     else:
         initial_meta = strings["showing_empty"]
 
-    cards_html = "".join(_render_repo_card(repo, strings, lang) for repo in repos)
+    cards_html = "".join(_render_repo_card(repo, strings) for repo in repos)
     empty_hidden = " hidden" if repos else ""
     repo_count = strings["repos_count"].format(n=len(repos))
 

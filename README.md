@@ -11,7 +11,7 @@ If you are a developer, freelancer, student, or open-source maintainer, your wor
 - a profile header with avatar, display name, handle, bio, location/company and website links;
 - key stats: public repositories, total stars, forks and languages;
 - a searchable, filterable and paginated catalogue of your projects, ordered by **most stars first and then most recently updated**;
-- repository cards with description, language colour, stars, forks, topics, last-update date, website link and an "Archived" badge;
+- repository cards with description, language colour, stars, forks, topics, website link and an "Archived" badge;
 - a self-contained static site (`index.html`) you can open locally or publish for free on GitHub Pages or any static host.
 
 You do not need to code the website or install anything beyond Python: ask your AI agent to build your developer portfolio from GitHub, give it your username or profile URL, and the skill does the rest.
@@ -73,7 +73,7 @@ The command prints a JSON summary to stdout (paths, repository count, stars, exc
 - **Profile header:** avatar, display name, `@handle`, bio (defaults to "Open Source Projects" when the GitHub bio is empty), location/company/website chips and action buttons. The header brand mark and the inline SVG favicon show the **first letter of the GitHub username** (e.g. `S` for `scharss`).
 - **Stats:** public repositories, total stars, forks and languages.
 - **Controls:** search (name, description, topics), language filter, sort selector (stars, recently updated, name) and page-size selector (12 / 24 / 48 per page, default 12), with pagination controls (previous, numbered pages with ellipses, next). Filters, sort and pagination work together: the visible page shows only the matching repositories for the current page.
-- **Repository cards:** link to GitHub, description, language colour dot, stars, forks, last update, topic tags, optional website link and an "Archived" badge.
+- **Repository cards:** link to GitHub, description, language colour dot, stars, forks, topic tags, optional website link and an "Archived" badge (no update dates are shown).
 - **Design:** dark mode only with the reference palette — charcoal black `#121212` background, light gray `#E0E0E0` primary text, medium gray `#B0B0B0` secondary text, dark gray `#444444` borders and soft gray `#888888` accent (plus derived neutral shades); responsive from small phones (320 px) to desktop, accessible, reduced-motion friendly, system fonts, no external CSS/JS/fonts. The palette is defined in `assets/theme.css`.
 
 Only public repositories are included, and forks are always excluded (the summary tells you how many were skipped).
