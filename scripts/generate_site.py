@@ -139,8 +139,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "updated_label": "Updated",
         "website_label": "Website",
         "default_bio": "Open Source Projects",
-        "footer_text": "Generated with devWebSite-skill",
-        "footer_meta": "Data from GitHub · {date}",
     },
     "es": {
         "skip_link": "Saltar a repositorios",
@@ -186,8 +184,6 @@ STRINGS: dict[str, dict[str, str]] = {
         "updated_label": "Actualizado",
         "website_label": "Sitio web",
         "default_bio": "Proyectos Open Source",
-        "footer_text": "Generado con devWebSite-skill",
-        "footer_meta": "Datos de GitHub · {date}",
     },
 }
 
@@ -777,10 +773,6 @@ def render_html(
     empty_hidden = " hidden" if repos else ""
     repo_count = strings["repos_count"].format(n=len(repos))
 
-    footer_meta = strings["footer_meta"].format(
-        date=_format_date(payload["generated_at"], lang)
-    )
-
     strings_json = json.dumps(strings, ensure_ascii=False).replace("<", "\\u003c")
 
     replacements = {
@@ -833,8 +825,6 @@ def render_html(
         "EMPTY_TITLE": _e(strings["empty_title"]),
         "EMPTY_TEXT": _e(strings["empty_text"]),
         "RESET_FILTERS": _e(strings["reset"]),
-        "FOOTER_TEXT": _e(strings["footer_text"]),
-        "FOOTER_META": _e(footer_meta),
         "STRINGS_JSON": strings_json,
         "APP_JS": app_js,
     }

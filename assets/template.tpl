@@ -118,13 +118,6 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>{{FOOTER_TEXT}}</p>
-      <p class="footer-meta">{{FOOTER_META}}</p>
-    </div>
-  </footer>
-
   <script>
     window.__DWS__ = {{STRINGS_JSON}};
   </script>
