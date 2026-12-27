@@ -1,0 +1,17 @@
+{
+  "websites": [
+    {
+      "name": "Example SaaS",
+      "url": "https://example-saas.com",
+      "description": "Web application for scheduling appointments.",
+      "tags": ["SaaS", "PHP", "MySQL"],
+      "source": "https://github.com/your-user/example-saas"
+    },
+    {
+      "name": "Personal blog",
+      "url": "https://blog.example.com",
+      "description": "Articles about web development and open source.",
+      "tags": ["Blog", "Web"]
+    }
+  ]
+}
