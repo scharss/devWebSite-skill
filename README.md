@@ -18,7 +18,7 @@ You do not need to code the website or install anything beyond Python: ask your 
 
 ## What it generates
 
-Give it a GitHub username or a repositories URL such as `https://github.com/scharss?tab=repositories`; the skill fetches the public profile and every public, non-fork repository across all API pages, then writes:
+Give it a GitHub username or a repositories URL such as `https://github.com/myrepo?tab=repositories`; the skill fetches the public profile and every public, non-fork repository across all API pages, then writes:
 
 - `index.html` — dark-mode portfolio with profile header, stats, search, language filter, sorting, pagination and repository cards (HTML, CSS and JS all inline).
 - `repos.json` — the filtered, normalised data (profile, statistics, repositories) for reuse.
