@@ -50,7 +50,7 @@ devWebSite-skill/
 From the directory containing `SKILL.md`:
 
 ```powershell
-python scripts/generate_site.py "https://github.com/scharss?tab=repositories" --out ./site
+python scripts/generate_site.py "https://github.com/myrepo?tab=repositories" --out ./site
 ```
 
 Then open `site/index.html` in a browser, or upload the folder to GitHub Pages or any static host.
